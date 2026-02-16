@@ -6,7 +6,7 @@ function save() {
 
 function show() {
   let ul = document.getElementById("tasks");
-  if (!ul) return; 
+  if (!ul) return;
 
   ul.innerHTML = "";
 
@@ -18,7 +18,7 @@ function show() {
     let checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = task.done;
-    checkbox.onclick = function() {
+    checkbox.onclick = function () {
       tasks[i].done = checkbox.checked;
       save();
       show();
@@ -33,7 +33,7 @@ function show() {
     let btn = document.createElement("button");
     btn.textContent = "X";
     btn.className = "delete";
-    btn.onclick = function() {
+    btn.onclick = function () {
       tasks.splice(i, 1);
       save();
       show();
@@ -53,7 +53,7 @@ function addTask() {
   let text = input.value.trim();
 
   if (text != "") {
-    tasks.push({text: text, done: false});
+    tasks.push({ text: text, done: false });
     save();
     show();
     input.value = "";
@@ -61,7 +61,7 @@ function addTask() {
 }
 
 
-document.getElementById("newtask").onkeypress = function(e) {
+document.getElementById("newtask").onkeypress = function (e) {
   if (e.key == "Enter") {
     addTask();
   }
@@ -72,23 +72,26 @@ show();
 
 let themeBtn = document.getElementById("theme");
 
-function toggleTheme() {
-  if (document.body.classList.contains("dark")) {
-    document.body.classList.remove("dark");
-    themeBtn.textContent = "🌑";
-    localStorage.setItem("theme", "light");
-  } else {
+if (themeBtn) {
+  themeBtn.onclick = function () {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+      themeBtn.textContent = "☀️";
+      localStorage.setItem("theme", "dark");
+    } else {
+      themeBtn.textContent = "🌙";
+      localStorage.setItem("theme", "light");
+    }
+  };
+
+
+  let saved = localStorage.getItem("theme");
+  if (saved === "dark") {
     document.body.classList.add("dark");
-    themeBtn.textContent = "🌑";
-    localStorage.setItem("theme", "dark");
+    themeBtn.textContent = "☀️";
+  } else {
+    document.body.classList.remove("dark");
+    themeBtn.textContent = "🌙";
   }
-}
-
-themeBtn.onclick = toggleTheme;
-
-
-let savedTheme = localStorage.getItem("theme");
-if (savedTheme === "dark") {
-  document.body.classList.add("dark");
-  themeBtn.textContent = "🌑";
 }
